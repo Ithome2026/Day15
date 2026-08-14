@@ -20,4 +20,15 @@ public class ConcertTicketPriceCalculatorTests
 
         Assert.Equal(expectedPrice, result);
     }
+    
+    [Fact]
+    public void Calculate_尚未開賣_應拒絕計價()
+    {
+        var calculator = new ConcertTicketPriceCalculator(ticketInventory: 10);
+
+        Assert.Throws<SoldOutException>(() => calculator.Calculate(
+            originalPrice: 1000m,
+            daysBeforeEvent: 45));
+    }
+
 }
