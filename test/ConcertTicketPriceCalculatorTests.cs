@@ -30,5 +30,17 @@ public class ConcertTicketPriceCalculatorTests
             originalPrice: 1000m,
             daysBeforeEvent: 45));
     }
+    
+
+    [Fact]
+    public void Calculate_已售罄_應拒絕計價()
+    {
+        var calculator = new ConcertTicketPriceCalculator(ticketInventory: 0);
+        calculator.OpenSales();
+
+        Assert.Throws<SoldOutException>(() => calculator.Calculate(
+            originalPrice: 1000m,
+            daysBeforeEvent: 45));
+    }
 
 }
