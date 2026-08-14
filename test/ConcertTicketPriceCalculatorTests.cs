@@ -6,6 +6,7 @@ public class ConcertTicketPriceCalculatorTests
 {
     [Theory]
     [InlineData(29, 1000)]
+    [InlineData(30, 800)]
     [InlineData(45, 800)]
     public void Calculate_開賣且尚有庫存_依購票時間回傳票價(
         int daysBeforeEvent,
